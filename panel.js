@@ -113,7 +113,7 @@ const views = {
         h('p', { style: { marginTop: '12px' } }, `Read at the current width, ${s.width}px. The Save tab also reads desktop and phone widths.`))];
   },
 };
-const messages = { loading: () => empty('refresh', 'Reading this page…', 'This takes a few seconds on long pages.'), blocked: () => empty('world', 'Open a normal website', 'Chrome does not allow extensions to read this page.'), failed: () => empty('refresh', 'This page could not be read', 'Refresh the website, then read it again.', h('button', { cls: 'main', onclick: scan }, icon('refresh'), 'Read again')),
+const messages = { loading: () => empty('refresh', 'Reading this page…', 'This takes a few seconds on long pages.'), blocked: () => empty('world', 'Open a normal website', 'The browser does not allow extensions to read this page.'), failed: () => empty('refresh', 'This page could not be read', 'Refresh the website, then read it again.', h('button', { cls: 'main', onclick: scan }, icon('refresh'), 'Read again')),
   allow: () => empty('world', 'Allow Designee to read websites', 'It needs this once. Everything stays on this computer.', h('button', { cls: 'main', onclick: async () => { if (await chrome.permissions.request(ORIGINS)) scan(); else toast('Not allowed yet'); } }, 'Allow access')) };
 // White drawings need a darker tile to be seen.
 const pale = x => { const [r, g, b] = (x.color.match(/[\d.]+/g) || []).map(Number); return /currentColor/i.test(x.text) ? r + g + b > 600 : /(?:fill|stroke)="(?:#fff(?:fff)?|white)"/i.test(x.text) && !/#(?!f{3})[0-9a-f]{3}/i.test(x.text); };

@@ -6,7 +6,7 @@ const src = path.dirname(path.dirname(fileURLToPath(import.meta.url))), tmp = fs
 fs.cpSync(src, ext, { recursive: true, filter: f => !/[\\/]test$/.test(f) });
 const m = JSON.parse(fs.readFileSync(path.join(ext, 'manifest.json'))); m.host_permissions = m.optional_host_permissions; delete m.optional_host_permissions; m.background = { service_worker: 'bg.js' };
 fs.writeFileSync(path.join(ext, 'bg.js'), ''); fs.writeFileSync(path.join(ext, 'manifest.json'), JSON.stringify(m));
-const ctx = await chromium.launchPersistentContext(path.join(tmp, 'profile'), { channel: 'chromium', headless: true, acceptDownloads: true, viewport: null, args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
+const ctx = await chromium.launchPersistentContext(path.join(tmp, 'profile'), { channel: process.env.BROWSER || 'chromium', headless: true, acceptDownloads: true, viewport: null, args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
 let code = 0;
 try {
   const page = await ctx.newPage(); await page.goto(url, { waitUntil: 'load', timeout: 25000 }).catch(e => console.log('goto:', e.message.split('\n')[0])); await page.waitForTimeout(1500);
