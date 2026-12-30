@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Designee</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="panel.css"></head>
+<body class="panel">
+<div class="bar"><img src="icons/48.png" width="20" height="20" alt=""><h1 translate="no">Designee</h1><button class="icon" id="t-inspect" aria-label="Inspect an element" title="Inspect an element" aria-pressed="false"></button><button class="icon" id="t-pick" aria-label="Pick a colour from the screen" title="Pick a colour from the screen"></button><button class="icon" id="t-refresh" aria-label="Read the page again" title="Read the page again"></button></div>
+<div class="tabs" role="tablist" aria-label="Designee"><button role="tab" id="tab-styles" aria-controls="view">Styles</button><button role="tab" id="tab-assets" aria-controls="view">Assets <span id="count" hidden></span></button><button role="tab" id="tab-inspect" aria-controls="view">Inspect</button><button role="tab" id="tab-design" aria-controls="view">Design</button><button role="tab" id="tab-save" aria-controls="view">Save</button></div>
+<main id="view" role="tabpanel" tabindex="-1"></main><main id="save" hidden></main>
+<footer><span id="elements"></span><span id="host"></span></footer><div id="toast" role="status"></div>
+<script type="module" src="panel.js"></script></body></html>

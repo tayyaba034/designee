@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Designee",
+  "version": "1.1.0",
+  "description": "Shows the colours, fonts, images and styles of the page you are on, and saves its design as one ZIP.",
+  "minimum_chrome_version": "120",
+  "permissions": ["sidePanel", "scripting", "debugger"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "bg.js" },
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Open Designee" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
