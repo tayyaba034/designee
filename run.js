@@ -59,7 +59,7 @@ $('save').onclick = saveZip;
 async function main() {
   const tab = await chrome.tabs.get(tabId), where = new URL(tab.url);
   $('site').textContent = where.hostname + (where.pathname === '/' ? '' : where.pathname);
-  try { await chrome.debugger.attach(target, '1.3'); attached = true; } catch (e) { throw new Error(/another debugger/i.test(e.message) ? 'Close the developer tools on that tab, then try again.' : 'Chrome does not allow this page to be read. ' + e.message); }
+  try { await chrome.debugger.attach(target, '1.3'); attached = true; } catch (e) { throw new Error(/another debugger/i.test(e.message) ? 'Close the developer tools on that tab, then try again.' : 'The browser does not allow this page to be read. ' + e.message); }
   await cdp('Page.enable'); await cdp('DOM.enable'); await cdp('CSS.enable');
   frameId = (await cdp('Page.getFrameTree')).frameTree.frame.id;
   await cdp('Emulation.setFocusEmulationEnabled', { enabled: true });

@@ -1,11 +1,12 @@
 // Usage: node test/panel.mjs <playwright-core folder> <output folder> [url]
+// Set BROWSER=msedge to test in Microsoft Edge.
 // Without a url: checks saving, form privacy and error messages on a small local page. With a url: checks every tab on that page.
 import { createRequire } from 'module'; import fs from 'fs'; import os from 'os'; import path from 'path'; import http from 'http'; import { fileURLToPath } from 'url';
 const [pw, out, url] = process.argv.slice(2), { chromium } = createRequire(import.meta.url)(pw), src = path.dirname(path.dirname(fileURLToPath(import.meta.url))), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'designee-')), ext = path.join(tmp, 'ext');
 fs.cpSync(src, ext, { recursive: true, filter: f => !/[\\/]test$/.test(f) });
 const m = JSON.parse(fs.readFileSync(path.join(ext, 'manifest.json'))); m.host_permissions = m.optional_host_permissions; delete m.optional_host_permissions; fs.writeFileSync(path.join(ext, 'manifest.json'), JSON.stringify(m));
 const srv = http.createServer((q, r) => { if (q.url !== '/') { r.statusCode = 404; return r.end('no'); } r.setHeader('content-type', 'text/html'); r.end('<title>Tiny</title><h1>Tiny page</h1><p>Hello</p><img src="/missing.png" width=50 height=50><form><input name=a type=password value=secret><input type=hidden value=token123></form>'); }).listen(0, '127.0.0.1'); await new Promise(r => srv.once('listening', r));
-const ctx = await chromium.launchPersistentContext(path.join(tmp, 'p'), { channel: 'chromium', headless: true, acceptDownloads: true, viewport: null, args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
+const ctx = await chromium.launchPersistentContext(path.join(tmp, 'p'), { channel: process.env.BROWSER || 'chromium', headless: true, acceptDownloads: true, viewport: null, args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
 const ok = (n, v) => { console.log(v ? 'PASS' : 'FAIL', n); if (!v) process.exitCode = 1; }, state = (p, ms) => p.waitForFunction(() => document.body.dataset.state, null, { polling: 300, timeout: ms });
 try {
   const page = await ctx.newPage(); await page.setViewportSize({ width: 1300, height: 860 }); const at = url || `http://127.0.0.1:${srv.address().port}/`; await page.goto(at, { timeout: 30000 }).catch(e => console.log(e.message.split('\n')[0])); await page.waitForTimeout(1200);
